@@ -78,7 +78,7 @@
 
     /* 150% diameter = 75% radius - INCREASED to prevent icon overlap */
 
-    --skill-icon-size: 50px;
+    --skill-icon-size: 42px;
 
 }
 
@@ -746,6 +746,30 @@ body.cursor-hover .cursor-glow {
 
 
 
+/* Hero Bio Section */
+
+.hero-bio {
+
+    margin-top: var(--spacing-md);
+
+}
+
+
+
+.bio-text {
+
+    font-size: 1rem;
+
+    line-height: 1.8;
+
+    color: var(--text-secondary);
+
+    letter-spacing: 0.02em;
+
+}
+
+
+
 /* Right Side - Profile Image */
 
 .hero-image-side {
@@ -1088,11 +1112,11 @@ body.cursor-hover .cursor-glow {
 
     left: 50%;
 
-    width: 50px;
+    width: 42px;
 
-    height: 50px;
+    height: 42px;
 
-    margin: -25px 0 0 -25px;
+    margin: -21px 0 0 -21px;
 
     display: flex;
 
