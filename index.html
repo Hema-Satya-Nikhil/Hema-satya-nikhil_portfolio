@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -16,9 +16,20 @@
 
     <title>Hema Satya Nikhil | Creative Developer & AI Explorer</title>
 
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'light' || savedTheme === 'dark') {
+                document.documentElement.dataset.theme = savedTheme;
+            }
+        } catch (error) {
+            console.warn('Saved theme preference could not be loaded.', error);
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="sections.css">
     <link rel="stylesheet" href="portfolio-theme.css">
+    <link rel="stylesheet" href="theme-toggle.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -35,11 +46,21 @@
         <nav class="site-nav" aria-label="Main navigation">
             <a href="#education">Journey</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
             <a href="#participations">Events</a>
+            <a href="#projects">Projects</a>
             <a href="#faq">FAQs</a>
             <a href="#contact">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+            title="Switch to dark theme">
+            <svg class="theme-toggle-moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+            </svg>
+            <svg class="theme-toggle-sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+        </button>
     </header>
 
     <!-- Hero Section -->
@@ -530,6 +551,190 @@
         </div>
     </section>
 
+    <!-- Participations & Experiences Section -->
+    <section id="participations" class="participations-section">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label">My Journey</span>
+                <h2 class="section-title">Events & Experiences</h2>
+                <p class="section-subtitle">Memorable moments from college events, competitions, and technical
+                    gatherings</p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="experiences-gallery">
+                <!-- Experience Card 1 - JNTUK Cloud Computing Workshop -->
+                <div class="experience-card large" data-aos="zoom-in">
+                    <div class="experience-image">
+                        <img src="assets/events/jntuk-cloud-workshop.jpg" alt="JNTUK Cloud Computing Workshop"
+                            onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
+                    </div>
+                    <div class="experience-info">
+                        <span class="experience-kicker">Workshop</span>
+                        <h3>JNTUK Cloud Computing Workshop — Zeitgeist’25</h3>
+                        <p>Joined an intensive cloud computing workshop at Jawaharlal Nehru Technological University Kakinada, strengthening my understanding of modern cloud technologies and their practical applications.</p>
+                        <span class="experience-date">2025</span>
+                    </div>
+                </div>
+
+                <!-- Experience Card 2 - Aditya University Project Expo -->
+                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="100"
+                    style="display: flex; flex-direction: column; height: auto !important;">
+                    <a href="assets/events/aditya-university-project-expo.jpg" target="_blank"
+                        rel="noopener noreferrer"
+                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
+                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
+                            <img src="assets/events/aditya-university-project-expo.jpg"
+                                alt="Aditya University Project Expo - 2nd Prize Winner"
+                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'"
+                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
+                            <div class="featured-badge"
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
+                                Newspaper Published</div>
+                        </div>
+                    </a>
+                    <div
+                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">Aditya
+                            University Project Expo - 2nd Prize Winner</h3>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
+                            Secured 2nd prize at the prestigious Aditya University Project Expo, showcasing innovative
+                            engineering solutions. This achievement was featured in a college news article, recognizing
+                            my technical excellence and project innovation. The work received commendation from industry
+                            experts and academic faculty for its advanced concepts and practical implementation.</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">September 2025</p>
+                    </div>
+                </div>
+
+                <!-- Experience Card 3 - CSEVERSE Newsletter Release -->
+                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="200"
+                    style="display: flex; flex-direction: column; height: auto !important;">
+                    <a href="assets/events/cseverse-newsletter-release.jpg" target="_blank"
+                        rel="noopener noreferrer"
+                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
+                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
+                            <img src="assets/events/cseverse-newsletter-release.jpg"
+                                alt="CSEVERSE Newsletter Release with Company CEOs"
+                                onerror="this.style.background='linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'"
+                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
+                            <div class="featured-badge"
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
+                                Newspaper Published</div>
+                        </div>
+                    </a>
+                    <div
+                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">CSEVERSE
+                            Newsletter - Lead Designer</h3>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
+                            Designed and released the CSEVERSE departmental newsletter in the presence of distinguished
+                            company CEOs and industry leaders. This milestone demonstrates my creative design expertise
+                            and dedication to promoting departmental excellence. Grateful to Dr. V. Saipriya (HOD, CSE
+                            Department) for her continuous encouragement and invaluable support.</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
+                    </div>
+                </div>
+
+                <!-- Experience Card 4 - AWS Student Community Day -->
+                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="300"
+                    style="display: flex; flex-direction: column; height: auto !important;">
+                    <a href="assets/events/aws-community-day.jpg" target="_blank" rel="noopener noreferrer"
+                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
+                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
+                            <img src="assets/events/aws-community-day.jpg"
+                                alt="AWS Student Community Day at Mohan Babu University"
+                                onerror="this.style.background='linear-gradient(135deg, #FF9900 0%, #232F3E 100%)'"
+                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
+                            <div class="featured-badge"
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FF9900 0%, #232F3E 100%); pointer-events: none;">
+                                AWS Cloud Workshop</div>
+                        </div>
+                    </a>
+                    <div
+                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">AWS
+                            Student Community Day - Tirupati</h3>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
+                            Attended the AWS Student Community Day at Mohan Babu University, Tirupati alongside my
+                            colleague Ashok. This immersive workshop significantly enhanced my AWS cloud computing
+                            skills and deepened my understanding of cloud technologies. The experience was enriched with
+                            hands-on sessions, expert insights, and exciting AWS goodies. A remarkable learning
+                            opportunity that strengthened my technical expertise in cloud infrastructure and services.
+                        </p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">November 2025</p>
+                    </div>
+                </div>
+
+                <!-- Experience Card 5 - VSM Engineering College Project Expo -->
+                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="400"
+                    style="display: flex; flex-direction: column; height: auto !important;">
+                    <a href="assets/events/vsm-project-expo.jpg" target="_blank" rel="noopener noreferrer"
+                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
+                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
+                            <img src="assets/events/vsm-project-expo.jpg"
+                                alt="VSM Engineering College Project Expo - 1st Prize Winner"
+                                onerror="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFC700 100%)'"
+                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
+                            <div class="featured-badge"
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%); pointer-events: none;">
+                                1st Prize Winner</div>
+                        </div>
+                    </a>
+                    <div
+                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">VSM
+                            Engineering College Project Expo - 1st Prize Champion</h3>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
+                            Triumphantly secured 1st prize at the prestigious Project Expo conducted by VSM Engineering
+                            College. This outstanding achievement represents the pinnacle of innovation, technical
+                            excellence, and dedication demonstrated through our cutting-edge project. Competing against
+                            talented teams from various institutions, we showcased superior problem-solving capabilities
+                            and innovative thinking. This victory stands as a testament to relentless hard work,
+                            meticulous planning, and exceptional execution that impressed the distinguished panel of
+                            judges and faculty members.</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
+                    </div>
+                </div>
+
+                <!-- Experience Card 6 - V Cube National Level Hackathon -->
+                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="500"
+                    style="display: flex; flex-direction: column; height: auto !important;">
+                    <a href="assets/events/vcube-hackathon.jpg" target="_blank" rel="noopener noreferrer"
+                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
+                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
+                            <img src="assets/events/vcube-hackathon.jpg"
+                                alt="V Cube National Level GenAI Hackathon - 3rd Prize"
+                                onerror="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'"
+                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
+                            <div class="featured-badge"
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); pointer-events: none;">
+                                3rd Prize Winner</div>
+                        </div>
+                    </a>
+                    <div
+                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">V Cube
+                            National Level GenAI Hackathon - 3rd Prize</h3>
+                        <p
+                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
+                            Proudly secured 3rd prize at the National Level GenAI Hackathon organized by Srinivasa
+                            Institute of Engineering and Technology in collaboration with V Cube Software Solutions,
+                            Hyderabad. Competed alongside my talented teammates in this one-day intensive hackathon,
+                            showcasing our innovative AI solutions. This achievement reflects our collective hard work,
+                            exceptional team management, strategic problem-solving, and unwavering dedication. The
+                            experience significantly boosted my technical skills in artificial intelligence and
+                            strengthened my collaborative development capabilities.</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">December 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Projects Section -->
     <section id="projects" class="projects-section">
         <div class="section-container">
@@ -866,190 +1071,6 @@
         </div>
     </section>
 
-    <!-- Participations & Experiences Section -->
-    <section id="participations" class="participations-section">
-        <div class="section-container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">My Journey</span>
-                <h2 class="section-title">Events & Experiences</h2>
-                <p class="section-subtitle">Memorable moments from college events, competitions, and technical
-                    gatherings</p>
-            </div>
-
-            <!-- Gallery Grid -->
-            <div class="experiences-gallery">
-                <!-- Experience Card 1 - JNTUK Cloud Computing Workshop -->
-                <div class="experience-card large" data-aos="zoom-in">
-                    <div class="experience-image">
-                        <img src="assets/events/jntuk-cloud-workshop.jpg" alt="JNTUK Cloud Computing Workshop"
-                            onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
-                    </div>
-                    <div class="experience-info">
-                        <span class="experience-kicker">Workshop</span>
-                        <h3>JNTUK Cloud Computing Workshop — Zeitgeist’25</h3>
-                        <p>Joined an intensive cloud computing workshop at Jawaharlal Nehru Technological University Kakinada, strengthening my understanding of modern cloud technologies and their practical applications.</p>
-                        <span class="experience-date">2025</span>
-                    </div>
-                </div>
-
-                <!-- Experience Card 2 - Aditya University Project Expo -->
-                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="100"
-                    style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/aditya-university-project-expo.jpg" target="_blank"
-                        rel="noopener noreferrer"
-                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
-                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
-                            <img src="assets/events/aditya-university-project-expo.jpg"
-                                alt="Aditya University Project Expo - 2nd Prize Winner"
-                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'"
-                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
-                            <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
-                                Newspaper Published</div>
-                        </div>
-                    </a>
-                    <div
-                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">Aditya
-                            University Project Expo - 2nd Prize Winner</h3>
-                        <p
-                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
-                            Secured 2nd prize at the prestigious Aditya University Project Expo, showcasing innovative
-                            engineering solutions. This achievement was featured in a college news article, recognizing
-                            my technical excellence and project innovation. The work received commendation from industry
-                            experts and academic faculty for its advanced concepts and practical implementation.</p>
-                        <p style="color: #171717; font-weight: 600; margin: 0;">September 2025</p>
-                    </div>
-                </div>
-
-                <!-- Experience Card 3 - CSEVERSE Newsletter Release -->
-                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="200"
-                    style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/cseverse-newsletter-release.jpg" target="_blank"
-                        rel="noopener noreferrer"
-                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
-                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
-                            <img src="assets/events/cseverse-newsletter-release.jpg"
-                                alt="CSEVERSE Newsletter Release with Company CEOs"
-                                onerror="this.style.background='linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'"
-                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
-                            <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
-                                Newspaper Published</div>
-                        </div>
-                    </a>
-                    <div
-                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">CSEVERSE
-                            Newsletter - Lead Designer</h3>
-                        <p
-                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
-                            Designed and released the CSEVERSE departmental newsletter in the presence of distinguished
-                            company CEOs and industry leaders. This milestone demonstrates my creative design expertise
-                            and dedication to promoting departmental excellence. Grateful to Dr. V. Saipriya (HOD, CSE
-                            Department) for her continuous encouragement and invaluable support.</p>
-                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
-                    </div>
-                </div>
-
-                <!-- Experience Card 4 - AWS Student Community Day -->
-                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="300"
-                    style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/aws-community-day.jpg" target="_blank" rel="noopener noreferrer"
-                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
-                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
-                            <img src="assets/events/aws-community-day.jpg"
-                                alt="AWS Student Community Day at Mohan Babu University"
-                                onerror="this.style.background='linear-gradient(135deg, #FF9900 0%, #232F3E 100%)'"
-                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
-                            <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FF9900 0%, #232F3E 100%); pointer-events: none;">
-                                AWS Cloud Workshop</div>
-                        </div>
-                    </a>
-                    <div
-                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">AWS
-                            Student Community Day - Tirupati</h3>
-                        <p
-                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
-                            Attended the AWS Student Community Day at Mohan Babu University, Tirupati alongside my
-                            colleague Ashok. This immersive workshop significantly enhanced my AWS cloud computing
-                            skills and deepened my understanding of cloud technologies. The experience was enriched with
-                            hands-on sessions, expert insights, and exciting AWS goodies. A remarkable learning
-                            opportunity that strengthened my technical expertise in cloud infrastructure and services.
-                        </p>
-                        <p style="color: #171717; font-weight: 600; margin: 0;">November 2025</p>
-                    </div>
-                </div>
-
-                <!-- Experience Card 5 - VSM Engineering College Project Expo -->
-                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="400"
-                    style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/vsm-project-expo.jpg" target="_blank" rel="noopener noreferrer"
-                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
-                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
-                            <img src="assets/events/vsm-project-expo.jpg"
-                                alt="VSM Engineering College Project Expo - 1st Prize Winner"
-                                onerror="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFC700 100%)'"
-                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
-                            <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%); pointer-events: none;">
-                                1st Prize Winner</div>
-                        </div>
-                    </a>
-                    <div
-                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">VSM
-                            Engineering College Project Expo - 1st Prize Champion</h3>
-                        <p
-                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
-                            Triumphantly secured 1st prize at the prestigious Project Expo conducted by VSM Engineering
-                            College. This outstanding achievement represents the pinnacle of innovation, technical
-                            excellence, and dedication demonstrated through our cutting-edge project. Competing against
-                            talented teams from various institutions, we showcased superior problem-solving capabilities
-                            and innovative thinking. This victory stands as a testament to relentless hard work,
-                            meticulous planning, and exceptional execution that impressed the distinguished panel of
-                            judges and faculty members.</p>
-                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
-                    </div>
-                </div>
-
-                <!-- Experience Card 6 - V Cube National Level Hackathon -->
-                <div class="experience-card large" data-aos="zoom-in" data-aos-delay="500"
-                    style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/vcube-hackathon.jpg" target="_blank" rel="noopener noreferrer"
-                        style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
-                        <div class="experience-image" style="max-height: 500px; overflow: hidden;">
-                            <img src="assets/events/vcube-hackathon.jpg"
-                                alt="V Cube National Level GenAI Hackathon - 3rd Prize"
-                                onerror="this.style.background='linear-gradient(135deg, #FFD700 0%, #FFA500 100%)'"
-                                style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
-                            <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); pointer-events: none;">
-                                3rd Prize Winner</div>
-                        </div>
-                    </a>
-                    <div
-                        style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">V Cube
-                            National Level GenAI Hackathon - 3rd Prize</h3>
-                        <p
-                            style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
-                            Proudly secured 3rd prize at the National Level GenAI Hackathon organized by Srinivasa
-                            Institute of Engineering and Technology in collaboration with V Cube Software Solutions,
-                            Hyderabad. Competed alongside my talented teammates in this one-day intensive hackathon,
-                            showcasing our innovative AI solutions. This achievement reflects our collective hard work,
-                            exceptional team management, strategic problem-solving, and unwavering dedication. The
-                            experience significantly boosted my technical skills in artificial intelligence and
-                            strengthened my collaborative development capabilities.</p>
-                        <p style="color: #171717; font-weight: 600; margin: 0;">December 2025</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section id="faq" class="faq-section">
         <div class="faq-layout">
             <header class="faq-intro">
@@ -1289,6 +1310,7 @@
     <script src="script.js"></script>
     <script src="faq-chatbot.js"></script>
     <script src="train-horn.js"></script>
+    <script src="theme-toggle.js"></script>
     <script type="module" src="three-effects.js"></script>
 </body>
 
