@@ -5,49 +5,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Hema Satya Nikhil - Creative Developer & Designer crafting exceptional digital experiences where design meets technology.">
-    <meta name="keywords" content="web developer, designer, portfolio, Hema Satya Nikhil">
+        content="Hema Satya Nikhil is a final-year Computer Science student, MyGov Campus Ambassador, creative developer, AI explorer and digital creator.">
+    <meta name="keywords" content="creative developer, AI explorer, digital creator, Computer Science, portfolio, Hema Satya Nikhil">
     <meta name="author" content="Hema Satya Nikhil">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Hema Satya Nikhil - Creative Developer">
-    <meta property="og:description" content="Crafting Pixels, Coding Dreams – Where Design Meets Tech">
+    <meta property="og:title" content="Hema Satya Nikhil | Creative Developer & AI Explorer">
+    <meta property="og:description" content="Building digital experiences. Exploring AI. Creating impact.">
     <meta property="og:type" content="website">
 
-    <title>Hema Satya Nikhil | Creative Developer & Designer</title>
+    <title>Hema Satya Nikhil | Creative Developer & AI Explorer</title>
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="sections.css">
+    <link rel="stylesheet" href="portfolio-theme.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Grotesk:wght@700;900&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
 
-    <!-- Audio Elements -->
-    <audio id="scrollSound" preload="auto">
-        <source src="assets/scroll.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="hoverSound" preload="auto">
-        <source src="assets/hover.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="trainHorn" preload="auto" loop>
-        <source src="assets/train-horn.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="trainTrack" preload="auto" loop>
-        <source src="assets/train-track.mp3" type="audio/mpeg">
-    </audio>
-
-
+    <header class="site-header">
+        <a class="site-brand" href="#hero" aria-label="Hema Satya Nikhil home">HSN<span>.</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#education">Journey</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#participations">Events</a>
+            <a href="#faq">FAQs</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
     <!-- Hero Section -->
     <section id="hero" class="hero" role="banner">
+        <canvas id="heroThreeScene" class="hero-three-scene" aria-hidden="true"></canvas>
+
         <!-- Interactive Grid Background -->
         <div class="grid-container">
             <canvas id="gridCanvas" class="grid-canvas"></canvas>
@@ -59,33 +57,35 @@
             <!-- Left Side - Text Content -->
             <div class="hero-text-side">
                 <div class="hero-text-content">
-                    <div class="greeting">Hello, I'm</div>
+                    <p class="hero-eyebrow">Final-year Computer Science student <span aria-hidden="true">·</span> MyGov Campus Ambassador</p>
 
                     <h1 class="hero-heading">
-                        <span class="heading-line">Hema Satya Nikhil</span>
+                        <span class="heading-line">Hema Satya</span>
+                        <span class="heading-line heading-line-last">Nikhil<span class="name-period">.</span></span>
                     </h1>
 
-                    <p class="hero-tagline">
-                        <span class="tagline-highlight">Crafting Pixels, Coding Dreams</span>
-                        <span class="tagline-subtitle">Where Design Meets Tech</span>
-                    </p>
+                    <p class="hero-identity">Creative Developer <span>·</span> AI Explorer <span>·</span> Digital Creator</p>
+                    <p class="hero-tagline">Building digital experiences. Exploring AI. Creating impact.</p>
 
-                    <!-- About Me Bio -->
                     <div class="hero-bio">
                         <p class="bio-text">
-                            I'm a multitalented Computer Science Engineering student at Srinivasa Institute of
-                            Engineering and Technology, currently in my 3rd year of B.Tech (CSE). I work at the
-                            intersection of technology, design, and cybersecurity, crafting meaningful digital
-                            experiences and building solutions that are both functional and visually engaging. Known as
-                            a fast learner and versatile problem solver, I bring a unique blend of technical depth and
-                            creative thinking, with a strong focus on consistency, continuous growth, and adaptability.
+                            I’m a developer, graphic designer and tech creator who loves turning ideas into useful,
+                            thoughtful digital experiences. Over 3 years of building and 2+ years freelancing with
+                            international clients, I’ve delivered 100+ projects and grown a community of 5K+ on
+                            Instagram. My work spans web development, AI, cloud and creative design—and I enjoy
+                            sharing what I learn along the way.
                         </p>
                     </div>
 
-                    <!-- CTA Buttons -->
-                    <div class="cta-container">
+                    <div class="hero-highlights" aria-label="Technical highlights">
+                        <span>React</span><span>HTML &amp; CSS</span><span>C++</span><span>Python</span>
+                        <span>AWS</span><span>Linux</span><span>Networking</span><span>APIs</span>
+                        <span>LLMs &amp; RAG</span>
+                    </div>
+
+                    <div class="cta-container" data-aos="fade-up">
                         <a href="#projects" class="cta-primary">
-                            <span>View Projects</span>
+                            <span>Explore My Work</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -94,7 +94,8 @@
                             </svg>
                         </a>
 
-                        <a href="assets/resume.pdf" target="_blank" class="cta-secondary" aria-label="View Resume">
+                        <a href="assets/resume.pdf" class="cta-secondary" target="_blank" rel="noopener noreferrer"
+                            aria-label="View Resume">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -104,7 +105,7 @@
                                 <line x1="16" y1="17" x2="8" y2="17"></line>
                                 <polyline points="10 9 9 9 8 9"></polyline>
                             </svg>
-                            <span>Resume</span>
+                            <span>View Resume</span>
                         </a>
                     </div>
 
@@ -122,7 +123,7 @@
             <div class="hero-image-side">
                 <div class="profile-image-container">
                     <!-- Profile Image (Centered, in front) -->
-                    <img src="assets/profile.png" alt="Hema Satya Nikhil" class="profile-image">
+                    <img src="assets/hema-satya-nikhil-cutout.png" alt="Portrait of Hema Satya Nikhil" class="profile-image">
 
                     <!-- Inner Circle - Rotating Skills -->
                     <div class="skills-orbit inner-orbit">
@@ -156,6 +157,9 @@
                 </div>
             </div>
         </div>
+        <div class="hero-companion" aria-hidden="true">
+            <img src="assets/puppy-cursor.gif" alt="">
+        </div>
     </section>
 
     <!-- Education Timeline Section -->
@@ -168,6 +172,20 @@
             </div>
 
             <div class="timeline">
+                <div class="timeline-train" aria-hidden="true">
+                    <svg viewBox="0 0 40 48" focusable="false">
+                        <rect x="10" y="6" width="20" height="36" rx="7" fill="#171717" stroke="#f5f5f2"
+                            stroke-width="2" />
+                        <rect x="14" y="11" width="12" height="7" rx="2" fill="#f5f5f2" />
+                        <rect x="14" y="22" width="12" height="2" rx="1" fill="#a8a8a2" />
+                        <rect x="14" y="28" width="12" height="6" rx="2" fill="#a8a8a2" />
+                        <rect x="5" y="14" width="5" height="7" rx="2" fill="#555550" />
+                        <rect x="30" y="14" width="5" height="7" rx="2" fill="#555550" />
+                        <rect x="5" y="29" width="5" height="7" rx="2" fill="#555550" />
+                        <rect x="30" y="29" width="5" height="7" rx="2" fill="#555550" />
+                        <path d="M17 43h6" stroke="#171717" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                </div>
                 <!-- Timeline Item 1 -->
                 <div class="timeline-item" data-aos="fade-right">
                     <div class="timeline-dot"></div>
@@ -177,7 +195,7 @@
                         <h4 class="timeline-subtitle">Computer Science Engineering</h4>
                         <p class="timeline-institution">Srinivasa Institute of Engineering and Technology</p>
                         <p class="timeline-description">
-                            Currently pursuing my 3rd year in Computer Science Engineering, focusing on advanced
+                            Currently pursuing my final year in Computer Science Engineering, focusing on advanced
                             algorithms,
                             web development, cybersecurity, and software engineering principles. Actively participating
                             in
@@ -535,18 +553,22 @@
                 <div class="project-card" data-category="web" data-aos="zoom-in">
                     <div class="project-image">
                         <div class="image-carousel">
-                            <a href="assets/projector-1.png" target="_blank" class="carousel-img-link active">
+                            <a href="assets/projector-1.png" target="_blank" rel="noopener noreferrer"
+                                class="carousel-img-link active">
                                 <img src="assets/projector-1.png" alt="Smart Projector Management"
                                     class="carousel-img active"
-                                    onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                                    onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
                             </a>
-                            <a href="assets/projector-2.png" target="_blank" class="carousel-img-link">
+                            <a href="assets/projector-2.png" target="_blank" rel="noopener noreferrer"
+                                class="carousel-img-link">
                                 <img src="assets/projector-2.png" alt="Faculty Login" class="carousel-img">
                             </a>
-                            <a href="assets/projector-3.png" target="_blank" class="carousel-img-link">
+                            <a href="assets/projector-3.png" target="_blank" rel="noopener noreferrer"
+                                class="carousel-img-link">
                                 <img src="assets/projector-3.png" alt="Booking System" class="carousel-img">
                             </a>
-                            <a href="assets/projector-4.png" target="_blank" class="carousel-img-link">
+                            <a href="assets/projector-4.png" target="_blank" rel="noopener noreferrer"
+                                class="carousel-img-link">
                                 <img src="assets/projector-4.png" alt="Usage History" class="carousel-img">
                             </a>
                             <div class="carousel-dots">
@@ -557,7 +579,8 @@
                             </div>
                         </div>
                         <div class="project-overlay">
-                            <a href="https://cse-projector-project.vercel.app/" target="_blank" class="project-link"
+                            <a href="https://cse-projector-project.vercel.app/" target="_blank"
+                                rel="noopener noreferrer" class="project-link"
                                 aria-label="View project">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
@@ -588,7 +611,8 @@
                         </div>
                         <div class="developer-info">
                             <p><strong>Live Demo:</strong> <a href="https://cse-projector-project.vercel.app/"
-                                    target="_blank" class="demo-link">cse-projector-project.vercel.app</a></p>
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="demo-link">cse-projector-project.vercel.app</a></p>
                             <p><strong>Developed by:</strong> Hema Satya Nikhil & Team</p>
                             <p><strong>Role:</strong> Full-Stack Developer</p>
                         </div>
@@ -598,14 +622,15 @@
                 <!-- Project Card 2 - Listen Music Together (HIGHLIGHTED) -->
                 <div class="project-card featured-project" data-category="web" data-aos="zoom-in" data-aos-delay="100">
                     <div class="project-image">
-                        <a href="assets/listen-music-together.png" target="_blank"
+                        <a href="assets/listen-music-together.png" target="_blank" rel="noopener noreferrer"
                             style="display: block; cursor: pointer;">
                             <img src="assets/listen-music-together.png" alt="Listen Music Together"
-                                onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
                         </a>
-                        <div class="featured-badge">⭐ Featured Project</div>
+                        <div class="featured-badge">Featured Project</div>
                         <div class="project-overlay">
-                            <a href="https://listen-music-together.vercel.app/" target="_blank" class="project-link"
+                            <a href="https://listen-music-together.vercel.app/" target="_blank"
+                                rel="noopener noreferrer" class="project-link"
                                 aria-label="View project">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
@@ -618,7 +643,7 @@
                     </div>
                     <div class="project-info">
                         <div class="project-category">Web Development</div>
-                        <h3 class="project-title">🎵 Listen Music Together</h3>
+                        <h3 class="project-title">Listen Music Together</h3>
                         <p class="project-description">
                             A revolutionary real-time music synchronization platform that brings people together through
                             shared musical experiences. Users authenticate securely, with admins creating exclusive
@@ -637,10 +662,11 @@
                         </div>
                         <div class="developer-info">
                             <p><strong>Live Demo:</strong> <a href="https://listen-music-together.vercel.app/"
-                                    target="_blank" class="demo-link">listen-music-together.vercel.app</a></p>
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="demo-link">listen-music-together.vercel.app</a></p>
                             <p><strong>Developed by:</strong> Hema Satya Nikhil</p>
                             <p><strong>Role:</strong> Full-Stack Developer</p>
-                            <p><strong>Status:</strong> <span class="status-live">🟢 Live & Active</span></p>
+                            <p><strong>Status:</strong> <span class="status-live">Live & Active</span></p>
                         </div>
                     </div>
                 </div>
@@ -648,12 +674,14 @@
                 <!-- Project Card 3 -->
                 <div class="project-card" data-category="security" data-aos="zoom-in" data-aos-delay="200">
                     <div class="project-image">
-                        <a href="assets/wifi-smart-shield.png" target="_blank" style="display: block; cursor: pointer;">
+                        <a href="assets/wifi-smart-shield.png" target="_blank" rel="noopener noreferrer"
+                            style="display: block; cursor: pointer;">
                             <img src="assets/wifi-smart-shield.png" alt="WiFi Smart Shield"
                                 onerror="this.style.background='linear-gradient(135deg, #FF3B3F 0%, #FF6B6B 100%)'">
                         </a>
                         <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="View project">
+                            <a href="assets/wifi-smart-shield.png" target="_blank" rel="noopener noreferrer"
+                                class="project-link" aria-label="View WiFi Smart Shield image">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -684,12 +712,13 @@
                 <!-- Project Card 3 -->
                 <div class="project-card" data-category="design" data-aos="zoom-in" data-aos-delay="200">
                     <div class="project-image">
-                        <a href="assets/cse-newsletter.pdf" target="_blank">
+                        <a href="assets/cse-newsletter.pdf" target="_blank" rel="noopener noreferrer">
                             <img src="assets/cse-newsletter-cover.jpg" alt="CSE Department Newsletter"
-                                onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
                         </a>
                         <div class="project-overlay">
-                            <a href="assets/cse-newsletter.pdf" target="_blank" class="project-link"
+                            <a href="assets/cse-newsletter.pdf" target="_blank" rel="noopener noreferrer"
+                                class="project-link"
                                 aria-label="View project">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
@@ -722,13 +751,14 @@
                 <!-- Project Card 4 - Freshers Invitation -->
                 <div class="project-card" data-category="design" data-aos="zoom-in" data-aos-delay="300">
                     <div class="project-image">
-                        <a href="assets/freshers-invitation.png" target="_blank"
+                        <a href="assets/freshers-invitation.png" target="_blank" rel="noopener noreferrer"
                             style="display: block; cursor: pointer;">
                             <img src="assets/freshers-invitation.png" alt="Freshers Party Invitation"
                                 onerror="this.style.background='linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%)'">
                         </a>
                         <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="View project">
+                            <a href="assets/freshers-invitation.png" target="_blank" rel="noopener noreferrer"
+                                class="project-link" aria-label="View Freshers Party invitation">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -759,12 +789,14 @@
                 <!-- Project Card 5 - Music Logo -->
                 <div class="project-card" data-category="design" data-aos="zoom-in" data-aos-delay="400">
                     <div class="project-image">
-                        <a href="assets/music-logo.png" target="_blank" style="display: block; cursor: pointer;">
+                        <a href="assets/music-logo.png" target="_blank" rel="noopener noreferrer"
+                            style="display: block; cursor: pointer;">
                             <img src="assets/music-logo.png" alt="Music Logo Design"
-                                onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
+                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
                         </a>
                         <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="View project">
+                            <a href="assets/music-logo.png" target="_blank" rel="noopener noreferrer"
+                                class="project-link" aria-label="View music logo design">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -795,12 +827,14 @@
                 <!-- Project Card 6 - Gym Poster -->
                 <div class="project-card" data-category="design" data-aos="zoom-in" data-aos-delay="500">
                     <div class="project-image">
-                        <a href="assets/gym-poster.png" target="_blank" style="display: block; cursor: pointer;">
+                        <a href="assets/gym-poster.png" target="_blank" rel="noopener noreferrer"
+                            style="display: block; cursor: pointer;">
                             <img src="assets/gym-poster.png" alt="Gym Poster Design"
                                 onerror="this.style.background='linear-gradient(135deg, #f5af19 0%, #f12711 100%)'">
                         </a>
                         <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="View project">
+                            <a href="assets/gym-poster.png" target="_blank" rel="noopener noreferrer"
+                                class="project-link" aria-label="View gym poster design">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -848,17 +882,13 @@
                 <div class="experience-card large" data-aos="zoom-in">
                     <div class="experience-image">
                         <img src="assets/events/jntuk-cloud-workshop.jpg" alt="JNTUK Cloud Computing Workshop"
-                            onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'">
-                        <div class="experience-overlay">
-                            <div class="experience-content">
-                                <h3>JNTUK Cloud Computing Workshop - Zeitgeist'25</h3>
-                                <p>Attended an intensive cloud computing workshop at Jawaharlal Nehru Technological
-                                    University Kakinada (JNTUK). This workshop strengthened my cloud computing skills
-                                    and knowledge. It was a wonderful experience that enhanced my understanding of
-                                    modern cloud technologies and their practical applications.</p>
-                                <span class="experience-date">2025</span>
-                            </div>
-                        </div>
+                            onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'">
+                    </div>
+                    <div class="experience-info">
+                        <span class="experience-kicker">Workshop</span>
+                        <h3>JNTUK Cloud Computing Workshop — Zeitgeist’25</h3>
+                        <p>Joined an intensive cloud computing workshop at Jawaharlal Nehru Technological University Kakinada, strengthening my understanding of modern cloud technologies and their practical applications.</p>
+                        <span class="experience-date">2025</span>
                     </div>
                 </div>
 
@@ -866,20 +896,21 @@
                 <div class="experience-card large" data-aos="zoom-in" data-aos-delay="100"
                     style="display: flex; flex-direction: column; height: auto !important;">
                     <a href="assets/events/aditya-university-project-expo.jpg" target="_blank"
+                        rel="noopener noreferrer"
                         style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
                         <div class="experience-image" style="max-height: 500px; overflow: hidden;">
                             <img src="assets/events/aditya-university-project-expo.jpg"
                                 alt="Aditya University Project Expo - 2nd Prize Winner"
-                                onerror="this.style.background='linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'"
+                                onerror="this.style.background='linear-gradient(135deg, #deded9 0%, #a8a8a2 100%)'"
                                 style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
                             <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); pointer-events: none;">
-                                📰 Newspaper Published</div>
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
+                                Newspaper Published</div>
                         </div>
                     </a>
                     <div
                         style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">🏆 Aditya
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">Aditya
                             University Project Expo - 2nd Prize Winner</h3>
                         <p
                             style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
@@ -887,7 +918,7 @@
                             engineering solutions. This achievement was featured in a college news article, recognizing
                             my technical excellence and project innovation. The work received commendation from industry
                             experts and academic faculty for its advanced concepts and practical implementation.</p>
-                        <p style="color: #667eea; font-weight: 600; margin: 0;">September 2025</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">September 2025</p>
                     </div>
                 </div>
 
@@ -895,6 +926,7 @@
                 <div class="experience-card large" data-aos="zoom-in" data-aos-delay="200"
                     style="display: flex; flex-direction: column; height: auto !important;">
                     <a href="assets/events/cseverse-newsletter-release.jpg" target="_blank"
+                        rel="noopener noreferrer"
                         style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
                         <div class="experience-image" style="max-height: 500px; overflow: hidden;">
                             <img src="assets/events/cseverse-newsletter-release.jpg"
@@ -902,13 +934,13 @@
                                 onerror="this.style.background='linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'"
                                 style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
                             <div class="featured-badge"
-                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); pointer-events: none;">
-                                📰 Newspaper Published</div>
+                                style="bottom: 10px; top: auto; background: linear-gradient(135deg, #171717 0%, #050505 100%); pointer-events: none;">
+                                Newspaper Published</div>
                         </div>
                     </a>
                     <div
                         style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">📰 CSEVERSE
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">CSEVERSE
                             Newsletter - Lead Designer</h3>
                         <p
                             style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
@@ -916,14 +948,14 @@
                             company CEOs and industry leaders. This milestone demonstrates my creative design expertise
                             and dedication to promoting departmental excellence. Grateful to Dr. V. Saipriya (HOD, CSE
                             Department) for her continuous encouragement and invaluable support.</p>
-                        <p style="color: #667eea; font-weight: 600; margin: 0;">October 2025</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
                     </div>
                 </div>
 
                 <!-- Experience Card 4 - AWS Student Community Day -->
                 <div class="experience-card large" data-aos="zoom-in" data-aos-delay="300"
                     style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/aws-community-day.jpg" target="_blank"
+                    <a href="assets/events/aws-community-day.jpg" target="_blank" rel="noopener noreferrer"
                         style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
                         <div class="experience-image" style="max-height: 500px; overflow: hidden;">
                             <img src="assets/events/aws-community-day.jpg"
@@ -932,12 +964,12 @@
                                 style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
                             <div class="featured-badge"
                                 style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FF9900 0%, #232F3E 100%); pointer-events: none;">
-                                ☁️ AWS Cloud Workshop</div>
+                                AWS Cloud Workshop</div>
                         </div>
                     </a>
                     <div
                         style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">☁️ AWS
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">AWS
                             Student Community Day - Tirupati</h3>
                         <p
                             style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
@@ -947,14 +979,14 @@
                             hands-on sessions, expert insights, and exciting AWS goodies. A remarkable learning
                             opportunity that strengthened my technical expertise in cloud infrastructure and services.
                         </p>
-                        <p style="color: #667eea; font-weight: 600; margin: 0;">November 2025</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">November 2025</p>
                     </div>
                 </div>
 
                 <!-- Experience Card 5 - VSM Engineering College Project Expo -->
                 <div class="experience-card large" data-aos="zoom-in" data-aos-delay="400"
                     style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/vsm-project-expo.jpg" target="_blank"
+                    <a href="assets/events/vsm-project-expo.jpg" target="_blank" rel="noopener noreferrer"
                         style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
                         <div class="experience-image" style="max-height: 500px; overflow: hidden;">
                             <img src="assets/events/vsm-project-expo.jpg"
@@ -963,12 +995,12 @@
                                 style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
                             <div class="featured-badge"
                                 style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%); pointer-events: none;">
-                                🥇 1st Prize Winner</div>
+                                1st Prize Winner</div>
                         </div>
                     </a>
                     <div
                         style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">🏆 VSM
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">VSM
                             Engineering College Project Expo - 1st Prize Champion</h3>
                         <p
                             style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
@@ -979,14 +1011,14 @@
                             and innovative thinking. This victory stands as a testament to relentless hard work,
                             meticulous planning, and exceptional execution that impressed the distinguished panel of
                             judges and faculty members.</p>
-                        <p style="color: #667eea; font-weight: 600; margin: 0;">October 2025</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">October 2025</p>
                     </div>
                 </div>
 
                 <!-- Experience Card 6 - V Cube National Level Hackathon -->
                 <div class="experience-card large" data-aos="zoom-in" data-aos-delay="500"
                     style="display: flex; flex-direction: column; height: auto !important;">
-                    <a href="assets/events/vcube-hackathon.jpg" target="_blank"
+                    <a href="assets/events/vcube-hackathon.jpg" target="_blank" rel="noopener noreferrer"
                         style="display: block; position: relative; cursor: pointer; flex-shrink: 0;">
                         <div class="experience-image" style="max-height: 500px; overflow: hidden;">
                             <img src="assets/events/vcube-hackathon.jpg"
@@ -995,12 +1027,12 @@
                                 style="object-fit: contain; width: 100%; height: 100%; max-height: 500px;">
                             <div class="featured-badge"
                                 style="bottom: 10px; top: auto; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); pointer-events: none;">
-                                🥉 3rd Prize Winner</div>
+                                3rd Prize Winner</div>
                         </div>
                     </a>
                     <div
                         style="padding: 20px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; margin-top: -5px; flex-grow: 1; display: flex; flex-direction: column;">
-                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">🏆 V Cube
+                        <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 10px; line-height: 1.4;">V Cube
                             National Level GenAI Hackathon - 3rd Prize</h3>
                         <p
                             style="color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 10px; overflow: visible; height: auto;">
@@ -1011,16 +1043,120 @@
                             exceptional team management, strategic problem-solving, and unwavering dedication. The
                             experience significantly boosted my technical skills in artificial intelligence and
                             strengthened my collaborative development capabilities.</p>
-                        <p style="color: #667eea; font-weight: 600; margin: 0;">December 2025</p>
+                        <p style="color: #171717; font-weight: 600; margin: 0;">December 2025</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="faq" class="faq-section">
+        <div class="faq-layout">
+            <header class="faq-intro">
+                <p class="faq-eyebrow">GOT QUESTIONS?</p>
+                <h2>A little more about me.</h2>
+                <p>Everything you might want to know before working together.</p>
+                <span class="faq-caption">01—05 · QUICK ANSWERS</span>
+            </header>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>
+                        <span class="faq-index">01</span>
+                        <span class="faq-question">Who is Hema Satya Nikhil?</span>
+                        <span class="faq-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>I'm a final-year Computer Science Engineering student, Creative Developer, Graphic Designer and Technology Content Creator. I enjoy combining engineering, creativity and emerging technologies to build meaningful digital experiences. I'm also a MyGov Campus Ambassador and an active contributor to technology communities, with an Instagram audience of over 5K followers.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-index">02</span>
+                        <span class="faq-question">What kind of projects and solutions do you build?</span>
+                        <span class="faq-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>I work on web development, full-stack applications, AI-powered solutions, API integrations and creative digital experiences. My interests also include applications using Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), automation and cloud technologies. I enjoy taking an idea from concept and design through development and implementation.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-index">03</span>
+                        <span class="faq-question">What technologies and tools do you work with?</span>
+                        <span class="faq-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>My technical toolkit includes React, HTML, CSS, C++, Python, AWS, Linux, Networking and REST APIs. I also explore Generative AI, LLMs, RAG architectures and AI agents. Through my Google Cloud Gen AI Academy journey, I've gained practical exposure to Gemini, Vertex AI, BigQuery, AI Agents and Prompt Engineering.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-index">04</span>
+                        <span class="faq-question">What professional and freelance experience do you have?</span>
+                        <span class="faq-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>I have around 3 years of project development experience and over 2 years of freelancing experience, working with international clients. I've designed and developed more than 100 projects, gaining experience in understanding client requirements, creative design and delivering digital solutions. My journey also includes a 12-week Cloud Computing and DevOps internship at Blackbucks Group.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>
+                        <span class="faq-index">05</span>
+                        <span class="faq-question">Are you open to freelance projects, collaborations and opportunities?</span>
+                        <span class="faq-indicator" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq-answer">
+                        <p>Absolutely! I'm open to working with individuals, startups, creators and organizations on web development, AI-powered applications, graphic design and other creative technology projects. I also enjoy technology collaborations and content creation opportunities. Feel free to connect through <a href="https://www.instagram.com/nikhilainavalli.tech/" target="_blank" rel="noopener noreferrer">Instagram @nikhilainavalli.tech</a>, <a href="https://www.linkedin.com/in/hema-satya-nikhil-964313320" target="_blank" rel="noopener noreferrer">LinkedIn</a> or <a href="mailto:satyanikhil24@gmail.com">email</a>. Let's build something meaningful together!</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <div class="faq-chatbot" data-faq-chatbot>
+        <section class="chatbot-panel" id="faqChatPanel" aria-label="Portfolio FAQ guide" hidden>
+            <header class="chatbot-header">
+                <div class="chatbot-brand">
+                    <img class="chatbot-avatar" src="assets/chatbot-bot.svg" alt="">
+                    <div>
+                    <span class="chatbot-kicker">PORTFOLIO GUIDE</span>
+                    <h2>Ask a quick question</h2>
+                    </div>
+                </div>
+                <button class="chatbot-close" type="button" aria-label="Close FAQ guide">×</button>
+            </header>
+            <div class="chatbot-conversation" id="chatbotMessages" role="log" aria-live="polite" aria-relevant="additions text">
+                <p class="chatbot-message chatbot-message--assistant">Hi! I can help with five topics: who I am, the work I do, my toolkit, my experience, and ways to connect.</p>
+                <div class="chatbot-suggestions" aria-label="Suggested questions">
+                    <button type="button" data-question="Who is Hema Satya Nikhil?">About Hema</button>
+                    <button type="button" data-question="What kind of projects do you build?">Projects</button>
+                    <button type="button" data-question="How can I connect with you?">Connect</button>
+                </div>
+            </div>
+            <form class="chatbot-form">
+                <label class="visually-hidden" for="chatbotQuestion">Ask about Hema</label>
+                <input id="chatbotQuestion" name="question" type="text" maxlength="240" autocomplete="off" placeholder="Ask about Hema…" required>
+                <button type="submit" aria-label="Send question">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9" /></svg>
+                </button>
+            </form>
+            <p class="chatbot-privacy">Answers are limited to these five FAQs. Your question stays in this page and is not sent or saved. For anything else, <a href="mailto:satyanikhil24@gmail.com">email Hema directly</a>.</p>
+            <p class="puppy-credit">Puppy artwork: <a href="https://pixor.art/library/farm/dog/" target="_blank" rel="noopener noreferrer">Pixor · CC0</a></p>
+        </section>
+        <button class="chatbot-toggle" type="button" aria-controls="faqChatPanel" aria-expanded="false">
+            <span class="chatbot-toggle-icon" aria-hidden="true"><img src="assets/chatbot-bot.svg" alt=""></span>
+            <span class="chatbot-toggle-copy"><strong>Ask a question</strong><small>5 quick answers</small></span>
+        </button>
+    </div>
+
     <!-- Contact & Social Media Section -->
-    <section
-        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 80px 20px; position: relative; overflow: hidden;">
+    <section id="contact" class="contact-section"
+        style="background: linear-gradient(135deg, #171717 0%, #050505 100%); padding: 80px 20px; position: relative; overflow: hidden;">
         <!-- Animated Background Elements -->
         <div
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; pointer-events: none;">
@@ -1044,8 +1180,10 @@
 
             <!-- Contact Button -->
             <div style="text-align: center; margin-bottom: 50px;" data-aos="zoom-in" data-aos-delay="100">
-                <a href="mailto:satyanikhil24@gmail.com"
-                    style="display: inline-block; background: #fff; color: #667eea; padding: 18px 50px; border-radius: 50px; font-size: 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 40px rgba(0,0,0,0.3); transition: all 0.3s ease; position: relative; overflow: hidden;">
+                <a class="contact-email-button"
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=satyanikhil24%40gmail.com&amp;su=Portfolio%20inquiry"
+                    target="_blank" rel="noopener noreferrer"
+                    style="display: inline-block; background: #fff; color: #171717; padding: 18px 50px; border-radius: 50px; font-size: 1.2rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 40px rgba(0,0,0,0.3); transition: all 0.3s ease; position: relative; overflow: hidden;">
                     <span style="position: relative; z-index: 1; display: flex; align-items: center; gap: 12px;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2">
@@ -1056,12 +1194,14 @@
                         Contact Me
                     </span>
                 </a>
+                <p class="contact-email-fallback">If Gmail does not open, <a href="mailto:satyanikhil24@gmail.com">use your email app</a>.</p>
             </div>
 
             <!-- Social Media Links -->
             <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 40px;">
                 <!-- LinkedIn -->
                 <a href="https://www.linkedin.com/in/hema-satya-nikhil-964313320" target="_blank"
+                    rel="noopener noreferrer"
                     style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 15px 30px; border-radius: 50px; color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.2);"
                     data-aos="fade-up" data-aos-delay="200">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -1073,7 +1213,7 @@
                 </a>
 
                 <!-- GitHub -->
-                <a href="https://github.com/Hema-Satya-Nikhil" target="_blank"
+                <a href="https://github.com/Hema-Satya-Nikhil" target="_blank" rel="noopener noreferrer"
                     style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 15px 30px; border-radius: 50px; color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.2);"
                     data-aos="fade-up" data-aos-delay="300">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -1085,8 +1225,8 @@
                 </a>
 
                 <!-- Instagram -->
-                <a href="https://www.instagram.com/unknown_person_nikhil?igsh=enJlZm9jcnVqcnZu&utm_source=qr"
-                    target="_blank"
+                <a href="https://www.instagram.com/nikhilainavalli.tech/" target="_blank"
+                    rel="noopener noreferrer" aria-label="Instagram @nikhilainavalli.tech"
                     style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); padding: 15px 30px; border-radius: 50px; color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem; border: 2px solid rgba(255,255,255,0.3); transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(0,0,0,0.2);"
                     data-aos="fade-up" data-aos-delay="400">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -1094,7 +1234,7 @@
                         <path
                             d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
-                    Instagram
+                    @nikhilainavalli.tech
                 </a>
             </div>
 
@@ -1102,7 +1242,7 @@
             <div style="text-align: center; color: rgba(255,255,255,0.8); font-size: 0.95rem; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);"
                 data-aos="fade-up" data-aos-delay="500">
                 <p style="margin: 0;">© 2026 Hema Satya Nikhil. All rights reserved.</p>
-                <p style="margin: 10px 0 0;">Built with passion, dedication, and endless cups of coffee ☕</p>
+                <p style="margin: 10px 0 0;">Built with curiosity, care, and coffee.</p>
             </div>
         </div>
     </section>
@@ -1147,6 +1287,9 @@
     </style>
 
     <script src="script.js"></script>
+    <script src="faq-chatbot.js"></script>
+    <script src="train-horn.js"></script>
+    <script type="module" src="three-effects.js"></script>
 </body>
 
 </html>

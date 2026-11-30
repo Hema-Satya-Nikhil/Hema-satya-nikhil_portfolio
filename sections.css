@@ -78,42 +78,6 @@
     z-index: 1;
 }
 
-/* Animated Train */
-.timeline::after {
-    content: '▲';
-    position: absolute;
-    left: 50%;
-    font-size: 28px;
-    font-weight: bold;
-    color: #FFD700;
-    transform: translateX(-50%);
-    z-index: 10;
-    animation: train-move 15s linear infinite;
-    text-shadow: 
-        0 0 10px rgba(255, 215, 0, 0.8),
-        0 0 20px rgba(255, 215, 0, 0.6),
-        0 0 30px rgba(255, 215, 0, 0.4),
-        0 2px 4px rgba(0, 0, 0, 0.5);
-    filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.6));
-}
-
-@keyframes train-move {
-    0% {
-        top: 100%;
-        opacity: 0;
-    }
-    5% {
-        opacity: 1;
-    }
-    95% {
-        opacity: 1;
-    }
-    100% {
-        top: -50px;
-        opacity: 0;
-    }
-}
-
 .timeline-item {
     display: grid;
     grid-template-columns: 1fr 40px 1fr;
@@ -416,7 +380,7 @@
     height: 0;
     padding-bottom: 56.25%; /* 16:9 aspect ratio */
     overflow: hidden;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #deded9 0%, #a8a8a2 100%);
 }
 
 .project-image img {
@@ -971,7 +935,7 @@
     height: 100%;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #deded9 0%, #a8a8a2 100%);
 }
 
 .experience-image img {

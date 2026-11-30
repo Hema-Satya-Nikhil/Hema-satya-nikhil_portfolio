@@ -2,7 +2,6 @@
 // STATE MANAGEMENT
 // ================================
 
-let isMuted = false;
 let lastScrollPosition = 0;
 let ticking = false;
 
@@ -57,33 +56,20 @@ document.addEventListener('mousemove', (e) => {
 
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorRing = document.querySelector('.cursor-ring');
-const cursorGlow = document.querySelector('.cursor-glow');
 
-if (cursorDot && cursorRing) {
-    // Smooth position tracking for glow
-    let glowX = 0;
-    let glowY = 0;
-
-    // Track mouse movement
+if (cursorDot && cursorRing && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let hasPointerMoved = false;
     document.addEventListener('mousemove', (e) => {
         cursorX = e.clientX;
         cursorY = e.clientY;
-
-        // Update glow target position
-        glowX = cursorX;
-        glowY = cursorY;
-    });
-
-    // Smooth animation for glow
-    function animateGlow() {
-        if (cursorGlow) {
-            cursorGlow.style.left = glowX + 'px';
-            cursorGlow.style.top = glowY + 'px';
+        if (!hasPointerMoved) {
+            cursorDotX = cursorX;
+            cursorDotY = cursorY;
+            hasPointerMoved = true;
         }
-        requestAnimationFrame(animateGlow);
-    }
-
-    animateGlow();
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+    });
 
     // Animate cursor
     function animateCursor() {
@@ -103,7 +89,7 @@ if (cursorDot && cursorRing) {
     animateCursor();
 
     // Add hover effect for interactive elements
-    const interactiveElements = document.querySelectorAll('a, button, .cta-primary, .cta-secondary, .skill-icon');
+    const interactiveElements = document.querySelectorAll('a, button, .skill-icon');
 
     interactiveElements.forEach(el => {
         el.addEventListener('mouseenter', () => {
@@ -119,17 +105,11 @@ if (cursorDot && cursorRing) {
     document.addEventListener('mouseleave', () => {
         cursorDot.style.opacity = '0';
         cursorRing.style.opacity = '0';
-        if (cursorGlow) {
-            cursorGlow.style.opacity = '0';
-        }
     });
 
     document.addEventListener('mouseenter', () => {
-        cursorDot.style.opacity = '1';
-        cursorRing.style.opacity = '1';
-        if (cursorGlow) {
-            cursorGlow.style.opacity = '0.9';
-        }
+        cursorDot.style.opacity = hasPointerMoved ? '1' : '0';
+        cursorRing.style.opacity = hasPointerMoved ? '1' : '0';
     });
 }
 
@@ -220,8 +200,10 @@ function animate() {
     requestAnimationFrame(animate);
 }
 
-// Start animation
-animate();
+// Keep the decorative grid idle when the theme hides its canvas.
+if (canvas.offsetParent !== null) {
+    animate();
+}
 
 // ================================
 // PROFILE IMAGE GLOW EFFECT
@@ -246,51 +228,11 @@ if (profileContainer) {
 }
 
 // ================================
-// AUDIO SETUP
-// ================================
-
-const scrollSound = document.getElementById('scrollSound');
-const hoverSound = document.getElementById('hoverSound');
-const trainHorn = document.getElementById('trainHorn');
-const trainTrack = document.getElementById('trainTrack');
-const muteToggle = document.getElementById('muteToggle');
-const soundOnIcon = document.getElementById('soundOn');
-const soundOffIcon = document.getElementById('soundOff');
-
-// Set audio volumes
-scrollSound.volume = 0.15;
-hoverSound.volume = 0.1;
-trainHorn.volume = 0.2;
-trainTrack.volume = 0.08;
-
-// Mute toggle functionality
-muteToggle.addEventListener('click', () => {
-    isMuted = !isMuted;
-
-    if (isMuted) {
-        soundOnIcon.classList.add('hidden');
-        soundOffIcon.classList.remove('hidden');
-        scrollSound.muted = true;
-        hoverSound.muted = true;
-        trainHorn.muted = true;
-        trainTrack.muted = true;
-    } else {
-        soundOnIcon.classList.remove('hidden');
-        soundOffIcon.classList.add('hidden');
-        scrollSound.muted = false;
-        hoverSound.muted = false;
-        trainHorn.muted = false;
-        trainTrack.muted = false;
-    }
-});
-
-// ================================
 // SCROLL INTERACTIONS
 // ================================
 
 const hero = document.getElementById('hero');
 const heroContent = document.querySelector('.hero-content');
-let hasPlayedScrollSound = false;
 
 // Smooth scroll handling with requestAnimationFrame
 function handleScroll() {
@@ -313,14 +255,8 @@ function updateScrollEffects(scrollPos) {
     if (scrollPos > 50) {
         hero.classList.add('scrolled');
 
-        // Play scroll sound once
-        if (!hasPlayedScrollSound && !isMuted) {
-            playSound(scrollSound);
-            hasPlayedScrollSound = true;
-        }
     } else {
         hero.classList.remove('scrolled');
-        hasPlayedScrollSound = false;
     }
 
     // Parallax effect on content (subtle)
@@ -363,12 +299,6 @@ heroObserver.observe(hero);
 const ctaButtons = document.querySelectorAll('.cta-primary, .cta-secondary:not([disabled])');
 
 ctaButtons.forEach(button => {
-    button.addEventListener('mouseenter', () => {
-        if (!isMuted) {
-            playSound(hoverSound);
-        }
-    });
-
     button.addEventListener('click', (e) => {
         // Smooth scroll for anchor links
         if (button.getAttribute('href')?.startsWith('#')) {
@@ -385,27 +315,6 @@ ctaButtons.forEach(button => {
         }
     });
 });
-
-// ================================
-// AUDIO HELPER
-// ================================
-
-function playSound(audioElement) {
-    if (!audioElement || isMuted) return;
-
-    // Reset audio to start and play
-    audioElement.currentTime = 0;
-
-    // Handle audio play promise
-    const playPromise = audioElement.play();
-
-    if (playPromise !== undefined) {
-        playPromise.catch(error => {
-            // Auto-play was prevented
-            console.log('Audio play prevented:', error);
-        });
-    }
-}
 
 // ================================
 // VIDEO OPTIMIZATION
@@ -449,46 +358,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('load', () => {
     // Mark hero as loaded
     hero.classList.add('loaded');
-
-    // Preload hover sound on first interaction
-    document.addEventListener('mousemove', () => {
-        hoverSound.load();
-    }, { once: true });
 });
-
-// ================================
-// KEYBOARD NAVIGATION
-// ================================
-
-document.addEventListener('keydown', (e) => {
-    // Space or Enter on mute toggle
-    if (e.target === muteToggle && (e.key === ' ' || e.key === 'Enter')) {
-        e.preventDefault();
-        muteToggle.click();
-    }
-
-    // Escape to mute audio
-    if (e.key === 'Escape' && !isMuted) {
-        muteToggle.click();
-    }
-});
-
-// ================================
-// ACCESSIBILITY ENHANCEMENTS
-// ================================
-
-// Announce mute status to screen readers
-muteToggle.addEventListener('click', () => {
-    const announcement = isMuted ? 'Sound muted' : 'Sound unmuted';
-    muteToggle.setAttribute('aria-label', `Toggle sound - ${announcement}`);
-});
-
-// Reduce motion support
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Disable scroll sounds for users who prefer reduced motion
-    scrollSound.volume = 0;
-    hoverSound.volume = 0;
-}
 
 // ================================
 // SMOOTH REVEAL ON PAGE LOAD
@@ -542,31 +412,8 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.opacity = '0';
         el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
 
-        // Get animation type
-        const animationType = el.getAttribute('data-aos');
         const delay = el.getAttribute('data-aos-delay') || 0;
-
-        // Set initial state based on animation type
-        switch (animationType) {
-            case 'fade-up':
-                el.style.transform = 'translateY(50px)';
-                break;
-            case 'fade-down':
-                el.style.transform = 'translateY(-50px)';
-                break;
-            case 'fade-left':
-                el.style.transform = 'translateX(50px)';
-                break;
-            case 'fade-right':
-                el.style.transform = 'translateX(-50px)';
-                break;
-            case 'zoom-in':
-                el.style.transform = 'scale(0.9)';
-                break;
-            case 'flip-left':
-                el.style.transform = 'perspective(1000px) rotateY(-45deg)';
-                break;
-        }
+        el.style.transform = getAosInitialTransform(el);
 
         if (delay) {
             el.style.transitionDelay = `${delay}ms`;
@@ -584,10 +431,43 @@ const observeOnScroll = new IntersectionObserver((entries) => {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'none';
-            observeOnScroll.unobserve(entry.target);
+            entry.target.classList.add('aos-animate');
+        } else {
+            entry.target.style.opacity = '0';
+            entry.target.style.transform = getAosInitialTransform(entry.target);
+            entry.target.classList.remove('aos-animate');
         }
     });
 }, observerOptions);
+
+function getAosInitialTransform(element) {
+    const compactLayout = window.matchMedia('(max-width: 968px)').matches;
+
+    switch (element.getAttribute('data-aos')) {
+        case 'fade-up':
+            return 'translateY(50px)';
+        case 'fade-down':
+            return 'translateY(-50px)';
+        case 'fade-left':
+            return compactLayout ? 'translateY(24px)' : 'translateX(50px)';
+        case 'fade-right':
+            return compactLayout ? 'translateY(24px)' : 'translateX(-50px)';
+        case 'zoom-in':
+            return 'scale(0.9)';
+        case 'flip-left':
+            return 'perspective(1000px) rotateY(-45deg)';
+        default:
+            return 'translateY(24px)';
+    }
+}
+
+window.addEventListener('resize', () => {
+    document.querySelectorAll('[data-aos]').forEach(element => {
+        if (element.style.opacity === '0') {
+            element.style.transform = getAosInitialTransform(element);
+        }
+    });
+});
 
 // ================================
 // PROJECT FILTERS
@@ -605,18 +485,12 @@ filterButtons.forEach(button => {
 
         const filterValue = button.getAttribute('data-filter');
 
-        // Play hover sound
-        if (!isMuted) {
-            hoverSound.currentTime = 0;
-            hoverSound.play().catch(() => { });
-        }
-
         // Filter projects with optimized animation
         projectCards.forEach(card => {
             const category = card.getAttribute('data-category');
 
             if (filterValue === 'all' || category === filterValue) {
-                card.style.display = 'block';
+                card.style.display = '';
                 // Use requestAnimationFrame for smoother animation
                 requestAnimationFrame(() => {
                     card.style.opacity = '1';
@@ -727,33 +601,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ================================
-// PROJECT CARD HOVER EFFECTS
-// ================================
-
-projectCards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        if (!isMuted) {
-            hoverSound.currentTime = 0;
-            hoverSound.play().catch(() => { });
-        }
-    });
-});
-
-// ================================
-// ACHIEVEMENT CARDS HOVER SOUND
-// ================================
-
-const achievementCards = document.querySelectorAll('.achievement-card');
-achievementCards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-        if (!isMuted) {
-            hoverSound.currentTime = 0;
-            hoverSound.play().catch(() => { });
-        }
-    });
-});
-
-// ================================
 // SMOOTH SCROLL FOR NAVIGATION
 // ================================
 
@@ -819,14 +666,6 @@ document.addEventListener('DOMContentLoaded', () => {
 const experienceCards = document.querySelectorAll('.experience-card');
 
 experienceCards.forEach(card => {
-    // Hover sound effect
-    card.addEventListener('mouseenter', () => {
-        if (!isMuted) {
-            hoverSound.currentTime = 0;
-            hoverSound.play().catch(() => { });
-        }
-    });
-
     // 3D tilt effect on mouse move
     card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -985,18 +824,22 @@ const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('revealed');
-            revealObserver.unobserve(entry.target);
+        } else {
+            entry.target.classList.remove('revealed');
         }
     });
 }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
 document.addEventListener('DOMContentLoaded', () => {
-    const revealElements = document.querySelectorAll('.project-card, .stat-card, .timeline-item, .experience-card');
+    const revealElements = document.querySelectorAll(
+        '.project-card, .stat-card, .timeline-item, .experience-card, .skill-category, .faq-item'
+    );
 
     revealElements.forEach((el, index) => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(50px) scale(0.95)';
-        el.style.transition = `all 0.8s cubic-bezier(0.4, 0, 0.2, 1) ${index * 0.05}s`;
+        el.style.translate = '0 50px';
+        el.style.scale = '0.95';
+        el.style.transition = `all 0.65s cubic-bezier(0.4, 0, 0.2, 1) ${(index % 6) * 0.07}s`;
 
         revealObserver.observe(el);
     });
@@ -1007,7 +850,8 @@ const style = document.createElement('style');
 style.textContent = `
     .revealed {
         opacity: 1 !important;
-        transform: translateY(0) scale(1) !important;
+        translate: 0 0 !important;
+        scale: 1 !important;
     }
 `;
 document.head.appendChild(style);
@@ -1027,52 +871,6 @@ window.addEventListener('load', () => {
 });
 
 // ================================
-// TRAIN SOUNDS FOR EDUCATION SECTION
-// ================================
-
-// Observer for education section to play train sounds
-const educationObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !isMuted) {
-            // Play train track background sound
-            trainTrack.play().catch(e => console.log('Train track audio prevented:', e));
-
-            // Play train horn every 15 seconds (matching animation duration)
-            const hornInterval = setInterval(() => {
-                if (!isMuted && entry.isIntersecting) {
-                    trainHorn.currentTime = 0;
-                    trainHorn.play().catch(e => console.log('Train horn audio prevented:', e));
-                }
-            }, 15000);
-
-            // Play initial horn
-            trainHorn.play().catch(e => console.log('Train horn audio prevented:', e));
-
-            // Store interval for cleanup
-            entry.target.hornInterval = hornInterval;
-        } else {
-            // Stop sounds when section is not visible
-            trainTrack.pause();
-            trainHorn.pause();
-
-            // Clear interval
-            if (entry.target.hornInterval) {
-                clearInterval(entry.target.hornInterval);
-                entry.target.hornInterval = null;
-            }
-        }
-    });
-}, { threshold: 0.3 });
-
-// Observe education section
-document.addEventListener('DOMContentLoaded', () => {
-    const educationSection = document.querySelector('.education-section');
-    if (educationSection) {
-        educationObserver.observe(educationSection);
-    }
-});
-
-// ================================
 // PERFORMANCE OPTIMIZATION
 // ================================
 
@@ -1084,4 +882,111 @@ window.addEventListener('scroll', () => {
         // Scroll ended - perform cleanup if needed
     }, 100);
 }, { passive: true });
+
+// ================================
+// HERO COMPANION
+// ================================
+
+const heroCompanion = document.querySelector('.hero-companion');
+const companionSection = document.getElementById('hero');
+const supportsPointerTracking = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (heroCompanion && companionSection && supportsPointerTracking && !prefersReducedMotion) {
+    const clampCompanionPosition = (value, min, max) => Math.min(max, Math.max(min, value));
+    const companionSize = 60;
+    const heroText = companionSection.querySelector('.hero-text-content');
+    const bounds = companionSection.getBoundingClientRect();
+    let companionX = bounds.width * 0.72;
+    let companionY = bounds.height * 0.72;
+    let targetCompanionX = companionX;
+    let targetCompanionY = companionY;
+    let companionFrame = 0;
+
+    heroCompanion.style.left = `${companionX}px`;
+    heroCompanion.style.top = `${companionY}px`;
+
+    function moveCompanion() {
+        const distanceX = targetCompanionX - companionX;
+        const distanceY = targetCompanionY - companionY;
+        const isWalking = Math.abs(distanceX) > 3 || Math.abs(distanceY) > 3;
+        if (isWalking) {
+            heroCompanion.classList.add('is-walking');
+            if (Math.abs(distanceX) > 1) {
+                heroCompanion.style.setProperty('--puppy-facing', distanceX < 0 ? '-1' : '1');
+            }
+        } else {
+            heroCompanion.classList.remove('is-walking');
+        }
+
+        companionX += distanceX * 0.14;
+        companionY += distanceY * 0.14;
+        heroCompanion.style.left = `${companionX}px`;
+        heroCompanion.style.top = `${companionY}px`;
+
+        if (Math.abs(targetCompanionX - companionX) > 0.5 || Math.abs(targetCompanionY - companionY) > 0.5) {
+            companionFrame = window.requestAnimationFrame(moveCompanion);
+        } else {
+            companionX = targetCompanionX;
+            companionY = targetCompanionY;
+            heroCompanion.style.left = `${companionX}px`;
+            heroCompanion.style.top = `${companionY}px`;
+            heroCompanion.classList.remove('is-walking');
+            companionFrame = 0;
+        }
+    }
+
+    function updateCompanionTarget(event) {
+        const sectionBounds = companionSection.getBoundingClientRect();
+        const isInsideHero = event.clientX >= sectionBounds.left &&
+            event.clientX <= sectionBounds.right &&
+            event.clientY >= sectionBounds.top &&
+            event.clientY <= sectionBounds.bottom;
+        if (!isInsideHero) return;
+
+        targetCompanionX = clampCompanionPosition(event.clientX - sectionBounds.left, companionSize / 2, sectionBounds.width - companionSize / 2);
+        targetCompanionY = clampCompanionPosition(event.clientY - sectionBounds.top, 44, sectionBounds.height - 44);
+
+        if (heroText) {
+            const textBounds = heroText.getBoundingClientRect();
+            const puppyLeft = sectionBounds.left + targetCompanionX - companionSize / 2;
+            const puppyTop = sectionBounds.top + targetCompanionY - companionSize / 2;
+            const overlapsText = puppyLeft < textBounds.right &&
+                puppyLeft + companionSize > textBounds.left &&
+                puppyTop < textBounds.bottom &&
+                puppyTop + companionSize > textBounds.top;
+
+            if (overlapsText) {
+                targetCompanionX = clampCompanionPosition(
+                    textBounds.right - sectionBounds.left + companionSize / 2 + 12,
+                    companionSize / 2,
+                    sectionBounds.width - companionSize / 2
+                );
+            }
+        }
+
+        if (!companionFrame) companionFrame = window.requestAnimationFrame(moveCompanion);
+    }
+
+    document.addEventListener('pointermove', updateCompanionTarget, { passive: true });
+
+    window.addEventListener('resize', () => {
+        const sectionBounds = companionSection.getBoundingClientRect();
+        targetCompanionX = clampCompanionPosition(targetCompanionX, companionSize / 2, sectionBounds.width - companionSize / 2);
+        targetCompanionY = clampCompanionPosition(targetCompanionY, 44, sectionBounds.height - 44);
+        if (!companionFrame) companionFrame = window.requestAnimationFrame(moveCompanion);
+    });
+}
+
+document.addEventListener('contextmenu', (event) => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
+});
+
+document.addEventListener('dragstart', (event) => {
+    if (event.target instanceof HTMLImageElement) {
+        event.preventDefault();
+    }
+});
 

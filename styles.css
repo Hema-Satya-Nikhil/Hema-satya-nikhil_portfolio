@@ -400,25 +400,6 @@ body.cursor-hover .cursor-glow {
 
 
 
-.sound-icon {
-
-    width: 24px;
-
-    height: 24px;
-
-    transition: opacity var(--transition-fast);
-
-}
-
-
-
-.sound-icon.hidden {
-
-    display: none;
-
-}
-
-
 
 /* ================================
 
